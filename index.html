@@ -834,7 +834,7 @@ p.body:last-child{margin-bottom:0;}
         <div class="work-list reveal d3">
           <button class="work" data-sheet="video">
             <span class="wthumb"><img src="./assets/video.jpg" alt="纪实短视频静帧"></span>
-            <span class="wtxt"><b>纪实短视频《水岸记忆》</b><span>3′22″ · 单人口述 + 空镜覆盖</span></span>
+            <span class="wtxt"><b>纪实短视频《水岸记忆》</b><span>约 3 分钟 · 当地人口述 + 空镜覆盖</span></span>
             <span class="arrow">›</span>
           </button>
           <div class="work">
@@ -857,7 +857,7 @@ p.body:last-child{margin-bottom:0;}
       <div class="wrap" style="justify-content:flex-start;padding-top:2.6rem;">
         <div class="kicker reveal"><span class="num">10</span><span class="bar"></span><span>参与</span></div>
         <h2 class="s-title reveal d1" style="font-size:1.62rem;margin-bottom:.6rem">留下一句<br>你的水岸记忆</h2>
-        <p class="s-lead reveal d2" style="margin-bottom:.8rem">影像会被保存，你的一句话也会。留言与问卷结果将用于本次毕业设计的传播效果分析。</p>
+        <p class="s-lead reveal d2" style="margin-bottom:.8rem">影像会被保存，你的一句话也会。问卷与实际回收的数据，将用于本次毕业设计的传播效果分析。</p>
         <div class="field reveal d3" style="margin:.2rem 0 .6rem">
           <label>你的记忆留言</label>
           <textarea id="msg" maxlength="80" placeholder="写下你对这片河湾的印象，或想对村里人说的一句话（80 字内）"></textarea>
@@ -867,7 +867,7 @@ p.body:last-child{margin-bottom:0;}
         <div class="note-list" id="noteList"></div>
         <div class="rule" style="margin:.9rem 0"></div>
         <button class="btn-ghost reveal d5" data-sheet="quiz">填写调研问卷 · 6 题约 1 分钟 <span>→</span></button>
-        <p class="small" style="margin-top:.7rem">留言与问卷仅用于本次毕业设计研究，不作商业用途，不留存任何个人身份信息。</p>
+        <p class="small" style="margin-top:.7rem">留言请写在问卷最后一题（统一回收）；这里的输入只留在本机，用于现场体验。数据仅用于本次毕业设计研究，不留存个人身份信息。</p>
       </div>
     </section>
 
@@ -925,6 +925,7 @@ p.body:last-child{margin-bottom:0;}
   /* ========== 配置（正式投放时可改） ========== */
   var CONFIG = {
     // 填入问卷星/腾讯问卷等真实问卷链接后，第 10 屏问卷提交将跳转该链接（留空则用本地记录模式）
+    /* ↓ 把腾讯文档收集表链接粘到下面两个引号之间（只改这一行）；留空则用页内问卷，只存本机 */
     QUESTIONNAIRE_URL: "https://docs.qq.com/form/page/DSm1FYm5kaWxYakRW",
     // 分享链接，留空则自动取当前地址
     SHARE_URL: ""
@@ -1100,11 +1101,12 @@ p.body:last-child{margin-bottom:0;}
            '<p class="src">说明：本页平台内容卡片为公开内容现象的概括示意，非原文截图，已做模糊与去标识处理。</p>'
     },
     video: {
-      k:'纪实短视频', t:'《水岸记忆》3′22″',
+      k:'纪实短视频', t:'《水岸记忆》· 约 3 分钟',
       img:'./assets/video.jpg',
-      html:'<p>结构：开场 15″ 河面空镜／40″ 石林与河湾／40″ 筏子与手艺／40″ 村庄日常／33″ 悬置的等／12″ 收尾。</p>'+
-           '<p>全片只用一位筏工的声音，画面以田野空镜覆盖；音乐只进两段，每段不超过 30 秒，其余留白给水声与风声。</p>'+
-           '<p class="src">完整片源在答辩现场播放；本页展示为静帧节选。</p>'
+      html:'<p>一条河，几种口音。片子以访谈为主体：撑了几十年筏子的老筏工、在景区和村里干活的年轻人、还有守着院子和滩地的村民，各自讲一段自己与这条河的关系——摆渡、种地、打工、待客，没有标准答案。</p>'+
+           '<p>画面用河面、石林、滩地、渡口与院落的空镜穿插，不配旁白，不替他们解释，把人声留在前面，把看的时间留给水。</p>'+
+           '<p>音乐只进两段，其余留白给水声与风声；村子里的四季、水价、孩子上学、老人看病，这些没有戏剧性的部分，是这部片子真正想留档的东西。</p>'+
+           '<p class="src">短片正在拍摄与剪辑中；本页为静帧示意，完整片源将在答辩现场播放。</p>'
     },
     live: {
       k:'实景直播', t:'河滩慢直播 · 单场 45 分钟',
@@ -1242,7 +1244,7 @@ p.body:last-child{margin-bottom:0;}
   function renderNotes(){
     var arr = readNotes();
     if (!arr.length) {
-      noteList.innerHTML = '<p class="small" style="margin-top:.7rem">还没有留言 —— 第一条留给你。</p>';
+      noteList.innerHTML = '<p class="small" style="margin-top:.7rem">还没有留言 —— 第一条留给你。（要被回收，请走问卷最后一题）</p>';
       return;
     }
     noteList.innerHTML = arr.slice(-3).reverse().map(function(n){
@@ -1266,7 +1268,7 @@ p.body:last-child{margin-bottom:0;}
     try { localStorage.setItem(NOTE_KEY, JSON.stringify(arr)); } catch(e){}
     msg.value = '';
     renderNotes();
-    toast('留言已记录 · 谢谢你');
+    toast('已记录在本设备 · 记得在问卷最后一题也留一份');
   });
 
   /* ========== 9. 问卷（弹层内呈现） ========== */
@@ -1324,7 +1326,7 @@ p.body:last-child{margin-bottom:0;}
     shB.innerHTML = '<p>你的选择已记录。这份问卷要回答的其实只有一个问题——</p>'+
       '<p class="quote-line" style="margin:.6rem 0 1rem">当乡村被拍成「即将消失」，我们到底记住了什么？</p>'+
       '<p>如果愿意，也可以回到上一屏，写一句你的水岸记忆。</p>'+
-      '<p class="src">问卷结果在本机保存，不含任何个人身份信息。正式投放时可在页面配置中接入问卷平台，统一回收数据。</p>';
+      '<p class="src">当前为演示版：问卷结果只存在本设备。正式投放时在 index.html 顶部把 QUESTIONNAIRE_URL 换成腾讯文档收集表链接，表单提交即进入统一回收。</p>';
     mask.classList.add('open');
     sheet.classList.add('open');
   }
