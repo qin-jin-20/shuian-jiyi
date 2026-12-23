@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="format-detection" content="telephone=no">
+<title>黄河石林的水岸记忆｜记录悬置中的龙湾村</title>
+<meta name="description" content="黑山峡悬置背景下，龙湾村的数字记忆存档：地质水岸、羊皮筏子非遗生计、村落民俗与平台里的龙湾村。">
+<meta property="og:title" content="黄河石林的水岸记忆｜记录悬置中的龙湾村">
+<meta property="og:description" content="黑山峡悬置背景下，龙湾村的数字记忆存档">
+<meta property="og:image" content="./assets/poster1.jpg">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+:root{
+  --paper:#EFE9DE;
+  --paper2:#E3D8C6;
+  --ink:#1B1814;
+  --ink2:#453E34;
+  --ink3:#6E6558;
+  --earth:#B08048;
+  --ochre:#96532F;
+  --stone:#8A8478;
+  --line:rgba(27,24,20,.14);
+  --serif:"Noto Serif SC","Songti SC","STSong",serif;
+  --sans:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;margin:0;padding:0;}
+html{font-size:16px;}
+body{
+  background:#141210;
+  font-family:var(--sans);
+  color:var(--ink);
+  overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  -webkit-text-size-adjust:100%;
+}
+img{display:block;max-width:100%;}
+button{font-family:inherit;border:0;background:none;color:inherit;cursor:pointer;padding:0;}
+
+/* ===== 外框 / 手机画布 ===== */
+#app{
+  position:relative;
+  width:100%;height:100%;
+  max-width:480px;
+  background:var(--paper);
+  overflow:hidden;
+  isolation:isolate;
+}
+@media (min-width:640px){
+  #app{
+    height:min(96vh,940px);
+    border-radius:22px;
+    box-shadow:0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.06);
+  }
+}
+
+/* ===== 翻页容器 ===== */
+.book{
+  height:100%;
+  overflow-y:auto;
+  overflow-x:hidden;
+  scroll-snap-type:y mandatory;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-y:contain;
+  scrollbar-width:none;
+}
+.book::-webkit-scrollbar{display:none;}
+.screen{
+  position:relative;
+  height:100%;
+  scroll-snap-align:start;
+  scroll-snap-stop:always;
+  display:flex;flex-direction:column;
+  overflow:hidden;
+  padding:0;
+}
+.screen.odd{background:var(--paper);}
+.screen.even{background:var(--paper2);}
+
+/* ===== 通用文字 ===== */
+.kicker{
+  display:flex;align-items:center;gap:.5em;
+  font-size:.66rem;letter-spacing:.2em;color:var(--stone);
+  font-family:var(--sans);
+  margin:0 0 .9rem;
+  text-transform:uppercase;
+}
+.kicker .num{font-weight:500;color:var(--ochre);letter-spacing:.12em;}
+.kicker .bar{flex:0 0 1.4rem;height:1px;background:currentColor;opacity:.55;}
+h2.s-title{
+  font-family:var(--serif);
+  font-size:1.82rem;font-weight:600;
+  line-height:1.4;
+  letter-spacing:.02em;
+  margin:0 0 1rem;
+  color:var(--ink);
+}
+.s-lead{
+  font-size:.83rem;line-height:1.95;color:var(--ink2);
+  margin:0 0 .9rem;
+  letter-spacing:.01em;
+}
+p.body{
+  font-size:.8rem;line-height:2.0;color:var(--ink2);
+  margin:0 0 .78rem;letter-spacing:.015em;
+}
+p.body:last-child{margin-bottom:0;}
+.small{
+  font-size:.64rem;line-height:1.85;color:var(--ink3);
+  letter-spacing:.02em;margin:0;
+}
+.caption{
+  font-size:.62rem;letter-spacing:.05em;color:rgba(27,24,20,.52);
+  margin:.5rem 0 0;
+}
+.rule{height:1px;background:var(--line);margin:1rem 0;}
+.wrap{flex:1;display:flex;flex-direction:column;justify-content:center;padding:2.4rem 1.7rem 2.8rem;}
+.quote-line{
+  font-family:var(--serif);font-size:.84rem;line-height:1.95;
+  color:var(--ochre);border-left:2px solid var(--ochre);
+  padding-left:.85rem;margin:1rem 0 0;letter-spacing:.02em;
+}
+
+/* ===== 第 1 屏 封面 ===== */
+.cover-img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center 42%;
+  filter:saturate(.86) contrast(.98);
+}
+.cover-scrim{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(180deg,rgba(14,12,9,.6) 0%,rgba(14,12,9,.16) 22%,rgba(14,12,9,.3) 50%,rgba(14,12,9,.76) 74%,rgba(14,12,9,.95) 100%);
+}
+.cover-body{
+  position:relative;z-index:2;margin-top:auto;
+  padding:0 1.7rem 0;
+  color:#F3EBDC;
+}
+.cover-loc{
+  font-size:.6rem;letter-spacing:.26em;color:rgba(243,235,220,.78);
+  margin:0 0 .8rem;
+}
+.cover-kicker{
+  font-size:.63rem;letter-spacing:.28em;color:rgba(243,235,220,.86);
+  margin:0 0 1.2rem;
+}
+.cover-title{
+  font-family:var(--serif);font-weight:700;
+  font-size:2.62rem;line-height:1.22;letter-spacing:.06em;
+  margin:0 0 1rem;
+  text-shadow:0 2px 18px rgba(0,0,0,.35);
+}
+.cover-sub{
+  font-size:.78rem;line-height:1.9;color:rgba(243,235,220,.84);
+  letter-spacing:.06em;margin:0;max-width:88%;
+}
+.cover-foot{
+  position:relative;z-index:2;
+  padding:2.2rem 1.7rem 2.4rem;
+  display:flex;align-items:center;gap:.8rem;
+  color:rgba(243,235,220,.72);
+}
+.cover-foot .dash{width:2.2rem;height:1px;background:rgba(243,235,220,.6);}
+.swipe-hint{
+  font-size:.66rem;letter-spacing:.16em;margin:0;
+  animation:breathe 2.6s ease-in-out infinite;
+}
+@keyframes breathe{0%,100%{opacity:.55;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.side-tag{
+  position:absolute;left:1.15rem;top:5.6rem;z-index:2;
+  writing-mode:vertical-rl;
+  font-family:var(--serif);font-size:.66rem;letter-spacing:.35em;
+  color:rgba(243,235,220,.66);
+}
+
+/* ===== 第 2 屏 ===== */
+.photo-block{position:relative;margin:.5rem 0 .85rem;overflow:hidden;}
+.photo-block img{width:100%;aspect-ratio:3/2;object-fit:cover;}
+.fact{display:flex;gap:.7rem;align-items:flex-start;border-top:1px solid var(--line);padding-top:.85rem;}
+.fact img{flex:0 0 3.4rem;width:3.4rem;height:4.3rem;object-fit:cover;filter:saturate(.9);}
+.fact p{flex:1;font-size:.7rem;line-height:1.85;color:var(--ink3);margin:0 0 .5rem;letter-spacing:.02em;}
+.photo-block .cap-grad{
+  position:absolute;left:0;right:0;bottom:0;height:38%;
+  background:linear-gradient(180deg,transparent,rgba(12,10,8,.62));
+}
+.photo-block .cap-text{
+  position:absolute;left:.8rem;bottom:.7rem;
+  font-size:.62rem;letter-spacing:.08em;color:rgba(243,235,220,.9);
+}
+.inset-row{display:flex;gap:.7rem;align-items:flex-start;margin-top:.9rem;}
+.inset-row img{width:34%;aspect-ratio:3/4;object-fit:cover;filter:saturate(.9);}
+.inset-row .txt{flex:1;font-size:.72rem;line-height:1.85;color:var(--ink3);letter-spacing:.02em;}
+.editor-note{
+  margin-top:.9rem;padding:.8rem .9rem;
+  background:rgba(176,128,72,.1);
+  border-left:2px solid var(--earth);
+  font-size:.71rem;line-height:1.9;color:var(--ink2);
+}
+
+/* ===== 第 3 屏 全屏图集（暗） ===== */
+.screen.dark{background:#16130F;color:#EDE5D8;}
+.dark .kicker{color:rgba(237,229,216,.55);}
+.dark .kicker .num{color:#C08C58;}
+.dark h2.s-title{color:#F2EADA;}
+.dark .s-lead{color:rgba(237,229,216,.72);}
+.dark .small{color:rgba(237,229,216,.5);}
+.dark .caption{color:rgba(237,229,216,.5);}
+
+.gal{
+  display:flex;gap:.75rem;
+  overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;
+  touch-action:pan-x;
+  padding:.4rem 1.7rem .2rem;
+  scrollbar-width:none;
+  flex:1;min-height:0;
+  align-items:center;
+}
+.gal::-webkit-scrollbar{display:none;}
+.gal .card{
+  flex:0 0 78%;height:100%;
+  scroll-snap-align:center;
+  position:relative;overflow:hidden;
+  background:#0F0D0A;
+}
+.gal .card img{width:100%;height:100%;object-fit:cover;}
+.gal .card .idx{
+  position:absolute;left:.65rem;top:.55rem;
+  font-size:.6rem;letter-spacing:.16em;color:rgba(243,235,220,.85);
+  font-family:var(--sans);
+}
+.gal .card .cap{
+  position:absolute;left:0;right:0;bottom:0;
+  padding:2.2rem .8rem .75rem;
+  background:linear-gradient(180deg,transparent,rgba(10,8,6,.78));
+}
+.gal .card .cap b{
+  display:block;font-family:var(--serif);font-weight:600;
+  font-size:.88rem;letter-spacing:.1em;color:#F3EBDC;margin-bottom:.18rem;
+}
+.gal .card .cap span{font-size:.65rem;line-height:1.8;color:rgba(243,235,220,.76);}
+.gal-foot{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.9rem 1.7rem 2.4rem;
+  font-size:.61rem;letter-spacing:.1em;color:rgba(237,229,216,.48);
+}
+.gal-progress{display:flex;gap:4px;}
+.gal-progress i{width:14px;height:2px;background:rgba(237,229,216,.18);transition:.3s;}
+.gal-progress i.on{background:#C08C58;}
+
+/* ===== 第 4 屏 工序 ===== */
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:.3rem;}
+.step{
+  position:relative;display:block;text-align:left;
+  background:#1D1913;overflow:hidden;
+  transition:transform .25s ease;
+}
+.step:active{transform:scale(.975);}
+.step img{width:100%;aspect-ratio:1/1;object-fit:cover;filter:saturate(.85);opacity:.94;}
+.step .snum{
+  position:absolute;left:.5rem;top:.42rem;
+  font-size:.58rem;letter-spacing:.14em;color:rgba(243,235,220,.8);
+  background:rgba(12,10,8,.4);padding:.15rem .35rem;
+}
+.step .sname{
+  position:absolute;left:0;right:0;bottom:0;
+  padding:1.4rem .55rem .5rem;
+  background:linear-gradient(180deg,transparent,rgba(10,8,6,.85));
+  font-family:var(--serif);font-size:.82rem;letter-spacing:.1em;color:#F3EBDC;
+}
+.step .plus{
+  position:absolute;right:.5rem;bottom:.5rem;
+  width:1.1rem;height:1.1rem;line-height:1.1rem;text-align:center;
+  font-size:.7rem;color:rgba(243,235,220,.6);border:1px solid rgba(243,235,220,.28);
+  border-radius:50%;
+}
+
+/* ===== 第 5 屏 口述 ===== */
+.talk-photo{position:relative;overflow:hidden;margin:0 0 .9rem;}
+.talk-photo img{width:100%;aspect-ratio:5/4;object-fit:cover;object-position:center 30%;}
+.talk-photo .badge{
+  position:absolute;left:0;top:0;
+  background:rgba(12,10,8,.72);color:rgba(243,235,220,.9);
+  font-size:.58rem;letter-spacing:.16em;padding:.4rem .6rem;
+}
+.big-quote{
+  font-family:var(--serif);font-size:1.05rem;line-height:1.85;
+  letter-spacing:.02em;color:var(--ink);
+  margin:0 0 1rem;padding-left:.95rem;border-left:2px solid var(--ochre);
+}
+.audio-row{
+  display:flex;align-items:center;gap:.8rem;
+  background:rgba(27,24,20,.05);
+  border:1px solid var(--line);
+  padding:.7rem .8rem;
+}
+.audio-row .btn-play{
+  flex:0 0 2.3rem;height:2.3rem;border-radius:50%;
+  background:var(--ochre);color:#F3EBDC;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.75rem;letter-spacing:.05em;
+}
+.audio-row .meta{flex:1;min-width:0;}
+.audio-row .ttl{
+  font-size:.72rem;letter-spacing:.06em;color:var(--ink2);margin:0 0 .3rem;
+  display:flex;justify-content:space-between;align-items:baseline;
+}
+.audio-row .ttl em{font-style:normal;color:var(--ink3);font-size:.62rem;letter-spacing:.08em;}
+.track{position:relative;height:2px;background:rgba(27,24,20,.16);cursor:pointer;}
+.track .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--ochre);}
+.track .knob{
+  position:absolute;top:50%;left:0;width:8px;height:8px;margin:-4px 0 0 -4px;
+  border-radius:50%;background:var(--ochre);
+}
+.transcript{margin-top:.75rem;}
+.transcript .tg{
+  font-size:.64rem;letter-spacing:.08em;color:var(--ochre);
+  display:inline-flex;align-items:center;gap:.3rem;
+}
+.transcript-text{
+  display:none;margin-top:.6rem;font-size:.74rem;line-height:1.95;color:var(--ink2);
+  padding-left:.8rem;border-left:1px solid var(--line);
+}
+.transcript.open .transcript-text{display:block;}
+
+/* ===== 第 6 屏 ===== */
+.half-photo{position:relative;overflow:hidden;margin:0 0 1rem;}
+.half-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;}
+.stance{
+  font-family:var(--serif);font-size:.82rem;line-height:1.9;color:var(--ochre);
+  letter-spacing:.05em;margin:.9rem 0 0;
+}
+
+/* ===== 第 8 屏 媒介 ===== */
+.mock-row{display:flex;gap:.6rem;margin:.2rem 0 1rem;}
+.mock{
+  flex:1;position:relative;overflow:hidden;
+  background:#201C17;color:#E8E0D2;
+  padding:.55rem .55rem .7rem;
+  border-radius:6px;
+  filter:saturate(.6);
+}
+.mock .m-top{display:flex;align-items:center;gap:.35rem;font-size:.55rem;letter-spacing:.1em;color:rgba(232,224,210,.5);margin-bottom:.45rem;}
+.mock .m-dot{width:5px;height:5px;border-radius:50%;background:rgba(232,224,210,.35);}
+.mock .m-img{
+  height:3.1rem;border-radius:3px;overflow:hidden;
+  background:#3A3229;margin-bottom:.4rem;position:relative;
+}
+.mock .m-img img{
+  width:100%;height:100%;object-fit:cover;
+  filter:blur(4px) saturate(.45) brightness(.92);
+  transform:scale(1.12);
+}
+.mock .m-title{
+  font-size:.6rem;line-height:1.6;letter-spacing:.03em;
+  filter:blur(1.6px);color:rgba(232,224,210,.85);
+  margin:0 0 .3rem;
+}
+.mock .m-sub{font-size:.53rem;letter-spacing:.05em;color:rgba(232,224,210,.4);filter:blur(1px);}
+.mock .m-tag{
+  position:absolute;right:.35rem;bottom:.3rem;
+  font-size:.5rem;letter-spacing:.1em;color:rgba(232,224,210,.42);
+}
+.contrast{display:flex;gap:.7rem;align-items:stretch;margin:.4rem 0 0;}
+.contrast .c-img{flex:0 0 40%;overflow:hidden;position:relative;}
+.contrast .c-img img{width:100%;height:100%;object-fit:cover;aspect-ratio:5/6;}
+.contrast .c-txt{flex:1;display:flex;flex-direction:column;justify-content:center;}
+.contrast .c-txt h4{
+  font-family:var(--serif);font-size:.78rem;font-weight:600;letter-spacing:.06em;
+  margin:0 0 .45rem;color:var(--ink);
+}
+.contrast .c-txt p{font-size:.68rem;line-height:1.85;color:var(--ink3);margin:0;letter-spacing:.02em;}
+.link-more{
+  display:inline-flex;align-items:center;gap:.4rem;margin-top:.85rem;
+  font-size:.68rem;letter-spacing:.08em;color:var(--ochre);
+  border-bottom:1px solid rgba(150,83,47,.35);padding-bottom:.2rem;
+}
+
+/* ===== 第 9 屏 作品 ===== */
+.posters{display:flex;gap:.5rem;margin:.2rem 0 .9rem;}
+.posters button{flex:1;overflow:hidden;position:relative;}
+.posters img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:saturate(.92);}
+.posters .pn{
+  position:absolute;left:0;bottom:0;right:0;
+  font-size:.58rem;letter-spacing:.1em;color:rgba(243,235,220,.92);
+  background:linear-gradient(180deg,transparent,rgba(10,8,6,.85));
+  padding:.9rem .3rem .4rem;
+}
+.work-list{display:flex;flex-direction:column;gap:.55rem;}
+.work{
+  display:flex;align-items:center;gap:.75rem;
+  padding:.62rem .7rem;
+  background:rgba(27,24,20,.045);
+  border:1px solid var(--line);
+  text-align:left;
+}
+.work .wthumb{flex:0 0 2.9rem;height:2.9rem;overflow:hidden;background:#26221C;}
+.work .wthumb img{width:100%;height:100%;object-fit:cover;}
+.work .wthumb.ph{display:flex;align-items:center;justify-content:center;font-family:var(--serif);color:#D9CBB2;font-size:.6rem;letter-spacing:.1em;}
+.work .wtxt{flex:1;min-width:0;}
+.work .wtxt b{
+  display:block;font-family:var(--serif);font-size:.78rem;font-weight:600;
+  letter-spacing:.06em;color:var(--ink);margin-bottom:.2rem;
+}
+.work .wtxt span{font-size:.62rem;letter-spacing:.03em;color:var(--ink3);line-height:1.6;}
+.work .arrow{flex:0 0 auto;font-size:.7rem;color:var(--ink3);}
+
+/* ===== 第 10 屏 互动 ===== */
+.field{margin:.75rem 0 1.1rem;}
+.field label{display:block;font-size:.65rem;letter-spacing:.1em;color:var(--ink3);margin-bottom:.45rem;}
+.field input,.field textarea{
+  width:100%;font-family:var(--sans);font-size:.78rem;color:var(--ink);
+  background:rgba(255,255,255,.5);
+  border:1px solid var(--line);
+  padding:.62rem .7rem;outline:none;border-radius:2px;
+  -webkit-appearance:none;
+}
+.field textarea{min-height:4.6rem;resize:none;line-height:1.8;}
+.nick-input{
+  width:100%;font-family:var(--sans);font-size:.78rem;color:var(--ink);
+  background:rgba(255,255,255,.5);
+  border:1px solid var(--line);
+  padding:.62rem .7rem;margin:0 0 .55rem;outline:none;border-radius:2px;
+  -webkit-appearance:none;
+}
+.nick-input::placeholder{color:rgba(27,24,20,.3);}
+.field input::placeholder,.field textarea::placeholder{color:rgba(27,24,20,.3);}
+.btn-primary{
+  width:100%;padding:.78rem;
+  background:var(--ink);color:#F3EBDC;
+  font-size:.76rem;letter-spacing:.16em;
+  display:block;text-align:center;
+}
+.btn-primary:active{opacity:.85;}
+.btn-ghost{
+  width:100%;padding:.72rem;
+  border:1px solid rgba(27,24,20,.3);color:var(--ink);
+  font-size:.74rem;letter-spacing:.14em;display:block;text-align:center;
+  background:transparent;
+}
+.note-list{margin:.6rem 0 0;}
+.note-item{
+  padding:.55rem 0;border-bottom:1px dashed var(--line);
+  font-size:.72rem;line-height:1.75;color:var(--ink2);
+}
+.note-item b{font-weight:500;color:var(--ochre);margin-right:.4rem;font-size:.66rem;letter-spacing:.06em;}
+.q{margin:0 0 .9rem;}
+.q .qt{font-size:.74rem;line-height:1.7;color:var(--ink);margin:0 0 .45rem;letter-spacing:.02em;}
+.q .qt i{font-style:normal;color:var(--stone);font-size:.62rem;letter-spacing:.08em;margin-right:.35rem;}
+.opts{display:flex;flex-wrap:wrap;gap:.35rem;}
+.opt{
+  font-size:.66rem;letter-spacing:.02em;line-height:1.5;
+  padding:.34rem .58rem;border:1px solid rgba(27,24,20,.22);
+  color:var(--ink2);background:rgba(255,255,255,.35);
+  border-radius:2px;
+}
+.opt.on{background:var(--ink);border-color:var(--ink);color:#F3EBDC;}
+
+/* ===== 第 11 屏 结语 ===== */
+.end-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.end-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,7,.58),rgba(10,9,7,.3) 40%,rgba(10,9,7,.86) 88%);}
+.end-body{position:relative;z-index:2;margin-top:auto;padding:0 1.7rem 0;color:#F1E9DA;}
+.end-title{
+  font-family:var(--serif);font-size:1.72rem;font-weight:600;line-height:1.45;
+  letter-spacing:.05em;margin:0 0 .9rem;
+}
+.end-p{font-size:.78rem;line-height:1.95;color:rgba(241,233,218,.82);letter-spacing:.03em;margin:0 0 .8rem;}
+.end-meta{font-size:.6rem;letter-spacing:.08em;color:rgba(241,233,218,.52);line-height:1.9;margin:0;}
+.end-foot{padding:1.3rem 1.7rem 1.6rem;position:relative;z-index:2;}
+.end-foot .share{
+  width:100%;padding:.78rem;text-align:center;
+  border:1px solid rgba(241,233,218,.5);color:#F1E9DA;
+  font-size:.74rem;letter-spacing:.16em;
+}
+.end-foot .disc{
+  font-size:.55rem;line-height:1.8;letter-spacing:.02em;
+  color:rgba(241,233,218,.4);margin:.85rem 0 0;
+}
+
+/* ===== 悬浮控件 ===== */
+.ui{position:absolute;inset:0;pointer-events:none;z-index:14;}
+.ui > *{pointer-events:auto;}
+.bgm-btn{
+  position:absolute;right:.9rem;top:calc(env(safe-area-inset-top, 0px) + .9rem);
+  display:flex;align-items:center;gap:.4rem;
+  padding:.34rem .55rem;
+  background:rgba(20,17,13,.42);
+  border:1px solid rgba(243,235,220,.16);
+  border-radius:2rem;
+  color:rgba(243,235,220,.8);
+  font-size:.58rem;letter-spacing:.1em;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  transition:.3s;
+}
+.bgm-btn.on{color:#F6EEDF;border-color:rgba(243,235,220,.42);background:rgba(150,83,47,.55);}
+.bgm-btn .disc{
+  width:12px;height:12px;border-radius:50%;
+  border:1px solid currentColor;display:flex;align-items:center;justify-content:center;
+  font-size:.5rem;
+}
+.bgm-btn.on .disc{animation:spin 3.4s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dots{
+  position:absolute;right:.55rem;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:7px;align-items:center;
+}
+.dots i{
+  width:3px;height:9px;background:#fff;opacity:.32;
+  mix-blend-mode:difference;
+  transition:.35s;cursor:pointer;
+}
+.dots i.on{height:18px;opacity:.92;background:#fff;}
+.dots.light i{opacity:.4;}
+.counter{
+  position:absolute;left:1.7rem;bottom:0.8rem;
+  transition:opacity .3s;
+  font-size:.56rem;letter-spacing:.18em;color:rgba(27,24,20,.35);
+  font-family:var(--sans);
+}
+
+/* ===== 弹层 / 灯箱 ===== */
+.sheet-mask{
+  position:absolute;inset:0;z-index:24;
+  background:rgba(12,10,8,.55);
+  opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.sheet-mask.open{opacity:1;pointer-events:auto;}
+.sheet{
+  position:absolute;left:0;right:0;bottom:0;z-index:25;
+  max-height:82%;
+  background:#F5EFE4;
+  border-radius:12px 12px 0 0;
+  transform:translateY(102%);
+  transition:transform .36s cubic-bezier(.22,.7,.28,1);
+  display:flex;flex-direction:column;
+  box-shadow:0 -18px 50px rgba(0,0,0,.3);
+}
+.sheet.open{transform:translateY(0);}
+.sheet-head{
+  position:relative;padding:1rem 1.5rem .6rem;
+  border-bottom:1px solid var(--line);
+  flex:0 0 auto;
+}
+.sheet-head .sh-k{font-size:.58rem;letter-spacing:.18em;color:var(--stone);margin:0 0 .35rem;}
+.sheet-head h3{
+  font-family:var(--serif);font-size:1.02rem;font-weight:600;letter-spacing:.06em;
+  margin:0;color:var(--ink);
+}
+.sheet-close{
+  position:absolute;right:.9rem;top:.85rem;
+  width:1.7rem;height:1.7rem;display:flex;align-items:center;justify-content:center;
+  font-size:1rem;color:var(--ink3);
+}
+.sheet-body{
+  padding:1rem 1.5rem 1.8rem;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  flex:1 1 auto;
+}
+.sheet-body img{width:100%;margin:.2rem 0 .9rem;aspect-ratio:4/3;object-fit:cover;}
+.sheet-body p{font-size:.77rem;line-height:1.95;color:var(--ink2);margin:0 0 .7rem;letter-spacing:.02em;}
+.sheet-body .quote-line{font-size:.8rem;}
+.sheet-body .src{font-size:.6rem;line-height:1.85;color:var(--stone);letter-spacing:.02em;margin-top:.8rem;}
+.sheet-body .tl{border-left:1px solid var(--line);padding-left:.9rem;margin:.4rem 0 .8rem;}
+.sheet-body .tl div{margin-bottom:.6rem;}
+.sheet-body .tl b{display:block;font-size:.64rem;letter-spacing:.1em;color:var(--ochre);margin-bottom:.15rem;}
+.sheet-body .tl span{font-size:.74rem;line-height:1.85;color:var(--ink2);}
+.sheet-body .modes{display:flex;gap:.5rem;margin-top:1rem;}
+.sheet-body .modes button{
+  flex:1;padding:.6rem;border:1px solid rgba(27,24,20,.25);
+  font-size:.68rem;letter-spacing:.08em;color:var(--ink);text-align:center;
+}
+.sheet-body .modes button.solid{background:var(--ink);color:#F3EBDC;border-color:var(--ink);}
+
+.lightbox{
+  position:absolute;inset:0;z-index:30;background:rgba(8,7,5,.94);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .28s;
+}
+.lightbox.open{opacity:1;pointer-events:auto;}
+.lightbox img{max-width:100%;max-height:88%;object-fit:contain;}
+.lightbox .lb-cap{
+  position:absolute;left:0;right:0;bottom:1.4rem;text-align:center;
+  font-size:.62rem;letter-spacing:.1em;color:rgba(243,235,220,.6);padding:0 2rem;
+}
+.lightbox .lb-x{
+  position:absolute;right:1rem;top:calc(env(safe-area-inset-top,0px) + .8rem);
+  width:2rem;height:2rem;color:rgba(243,235,220,.75);font-size:1.1rem;
+  display:flex;align-items:center;justify-content:center;
+}
+
+.toast{
+  position:absolute;left:50%;bottom:12%;transform:translate(-50%,10px);
+  z-index:34;padding:.55rem 1rem;border-radius:2rem;
+  background:rgba(20,17,13,.88);color:#F3EBDC;
+  font-size:.7rem;letter-spacing:.06em;white-space:nowrap;
+  opacity:0;pointer-events:none;transition:.32s;
+}
+.toast.on{opacity:1;transform:translate(-50%,0);}
+
+/* 入场动效 */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.3,1);}
+.reveal.in{opacity:1;transform:none;}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.4s}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none;}
+  .swipe-hint{animation:none;}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="book" id="book">
+
+    <!-- ============ 01 封面 ============ -->
+    <section class="screen" data-screen="1">
+      <img class="cover-img" src="./assets/hero.jpg" alt="黄河石林龙湾大转弯">
+      <div class="cover-scrim"></div>
+      <div class="cover-body">
+        <p class="cover-loc reveal">甘肃 · 白银 · 景泰 · 中泉镇 · 龙湾村</p>
+        <p class="cover-kicker reveal">新媒体创作 · 数字记忆存档</p>
+        <h1 class="cover-title reveal d1">黄河石林的<br>水岸记忆</h1>
+        <p class="cover-sub reveal d2">黑山峡悬置背景下，龙湾村的数字记忆存档</p>
+      </div>
+      <div class="cover-foot">
+        <span class="dash"></span>
+        <p class="swipe-hint">向上滑动 · 开启记忆之旅</p>
+      </div>
+    </section>
+
+    <!-- ============ 02 缘起 ============ -->
+    <section class="screen odd" data-screen="2">
+      <div class="wrap">
+        <div class="kicker reveal"><span class="num">02</span><span class="bar"></span><span>缘起</span></div>
+        <h2 class="s-title reveal d1">一条河拐了个弯，<br>村子就在弯里</h2>
+        <div class="photo-block reveal d2">
+          <img src="./assets/village.jpg" alt="龙湾村村落与河湾全景">
+          <div class="cap-grad"></div>
+          <div class="cap-text">龙湾村 · 村落与河湾</div>
+        </div>
+        <p class="body reveal d3">黄河在此拐出一个近乎回头的弯；北岸是黄河石林，村子落在河湾的滩地上。</p>
+        <div class="fact reveal d4">
+          <img src="./assets/stake.jpg" alt="滩地里的测量界桩">
+          <div>
+            <p>2023 年 4 月，甘肃省政府通告：黑山峡工程淹没区涉及 3 县区、12 乡镇、46 个行政村，龙湾村在列。工程至今仍在可行性研究阶段。</p>
+            <button class="link-more" data-sheet="bg">展开背景资料 <span>→</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 记忆一 山河 ============ -->
+    <section class="screen dark" data-screen="3">
+      <div style="padding:2.6rem 1.7rem .2rem">
+        <div class="kicker reveal"><span class="num">03</span><span class="bar"></span><span>记忆一 · 山河</span></div>
+        <h2 class="s-title reveal d1">石林、河湾与河滩</h2>
+        <p class="s-lead reveal d2" style="margin-bottom:.4rem">下午四点的光落在石柱上，影子从沟口一直拉到河边。这里是村里人每天经过的地方，不是景区地图上的一处坐标。</p>
+      </div>
+      <div class="gal" id="gal1">
+        <div class="card">
+          <img src="./assets/shilin.jpg" alt="黄河石林石柱群">
+          <span class="idx">01 / 03</span>
+          <div class="cap"><b>石林</b><span>砂岩柱成排立着，风把表面刮出一道道槽，脚下一层碎石。</span></div>
+        </div>
+        <div class="card">
+          <img src="./assets/riverbend.jpg" alt="黄河龙湾湾道与河滩">
+          <span class="idx">02 / 03</span>
+          <div class="cap"><b>河湾</b><span>黄河在这里掉头，水面比想象中安静，反光是灰的。</span></div>
+        </div>
+        <div class="card">
+          <img src="./assets/ferry.jpg" alt="黄河渡口河滩与羊皮筏子">
+          <span class="idx">03 / 03</span>
+          <div class="cap"><b>河滩</b><span>枯水期的渡口滩，卵石上覆一层薄泥，踩下去会陷。</span></div>
+        </div>
+      </div>
+      <div class="gal-foot">
+        <span>左右滑动 · 点击图片看细节</span>
+        <div class="gal-progress" id="gp1"><i class="on"></i><i></i><i></i></div>
+      </div>
+    </section>
+
+    <!-- ============ 04 记忆二 工序 ============ -->
+    <section class="screen odd" data-screen="4">
+      <div class="wrap">
+        <div class="kicker reveal"><span class="num">04</span><span class="bar"></span><span>记忆二 · 古渡</span></div>
+        <h2 class="s-title reveal d1">一只羊皮筏子，<br>要过四道手</h2>
+        <p class="s-lead reveal d2">十几只皮囊绑在一副杨木架上，一个人就能背起来走。羊皮筏子的制作与摆渡技艺，已列入甘肃省省级非物质文化遗产代表性项目名录。</p>
+        <div class="steps reveal d3">
+          <button class="step" data-sheet="m1">
+            <img src="./assets/skin.jpg" alt="修整羊皮囊">
+            <span class="snum">工序 01</span><span class="sname">修整</span><span class="plus">+</span>
+          </button>
+          <button class="step" data-sheet="m2">
+            <img src="./assets/bind.jpg" alt="绑扎木架">
+            <span class="snum">工序 02</span><span class="sname">绑扎</span><span class="plus">+</span>
+          </button>
+          <button class="step" data-sheet="m3">
+            <img src="./assets/inflate.jpg" alt="囊口充气">
+            <span class="snum">工序 03</span><span class="sname">充气</span><span class="plus">+</span>
+          </button>
+          <button class="step" data-sheet="m4">
+            <img src="./assets/launch.jpg" alt="推筏下水">
+            <span class="snum">工序 04</span><span class="sname">下水</span><span class="plus">+</span>
+          </button>
+        </div>
+        <p class="small reveal d4" style="margin-top:.9rem">点开工序，看图与说明 —— 四道手，缺一步筏子就下不了水。</p>
+      </div>
+    </section>
+
+    <!-- ============ 05 记忆二 口述 ============ -->
+    <section class="screen even" data-screen="5">
+      <div class="wrap">
+        <div class="kicker reveal"><span class="num">05</span><span class="bar"></span><span>记忆二 · 口述</span></div>
+        <h2 class="s-title reveal d1" style="margin-bottom:.7rem">筏子客的话</h2>
+        <div class="talk-photo reveal d2">
+          <img src="./assets/raftsman.jpg" alt="龙湾村老筏工肖像">
+          <span class="badge">龙湾村筏工 · 六十余岁 · 撑筏三十余年</span>
+        </div>
+        <p class="big-quote reveal d3">「工程说了二十年，年年来量地、来拍照，也年年在等。会扎筏子的人，一年比一年少。」</p>
+        <div class="audio-row reveal d4" id="voiceRow">
+          <button class="btn-play" id="vPlay" aria-label="播放访谈录音">▶</button>
+          <div class="meta">
+            <div class="ttl"><span>访谈录音 · 节选</span><em id="vTime">00:00 / 00:23</em></div>
+            <div class="track" id="vTrack"><div class="fill" id="vFill"></div><div class="knob" id="vKnob"></div></div>
+          </div>
+        </div>
+        <div class="transcript" id="transcript">
+          <button class="tg" id="tgBtn">逐字稿 <span id="tgIcon">＋</span></button>
+          <div class="transcript-text">
+            「我在这河上撑了三十多年筏子。这个工程说了二十年了，年年来量地、来拍照，年年在等。年轻人出去打工了，村里会扎筏子的，一年比一年少。游客多的时候一天跑七八趟；没游客，筏子就搁在滩上晒着。」
+          </div>
+        </div>
+        <p class="caption reveal d5" style="margin-top:.8rem">录音经本人同意；口述内容仅代表个人经历。</p>
+      </div>
+    </section>
+
+    <!-- ============ 06 记忆三 乡土 ============ -->
+    <section class="screen odd" data-screen="6">
+      <div class="wrap">
+        <div class="kicker reveal"><span class="num">06</span><span class="bar"></span><span>记忆三 · 乡土</span></div>
+        <h2 class="s-title reveal d1">院子、渠水，<br>和一场社火</h2>
+        <div class="half-photo reveal d2" style="max-height:32vh">
+          <img src="./assets/yard.jpg" alt="龙湾村院落晒枣与村民日常">
+        </div>
+        <p class="body reveal d3">秋天的院子最先忙起来：红枣倒在簸箕里晒，玉米挂在檐下，风一过，满院都是干果的甜味。河滩的条田靠渠水浇，水从黄河里引上来，渠边栽着枣树和杨树。</p>
+        <p class="stance reveal d4">我们记录的不是「即将消失」，是此刻仍在发生的日常。</p>
+      </div>
+    </section>
+
+    <!-- ============ 07 记忆三 图集 ============ -->
+    <section class="screen dark" data-screen="7">
+      <div style="padding:2.6rem 1.7rem .2rem">
+        <div class="kicker reveal"><span class="num">07</span><span class="bar"></span><span>记忆三 · 图集</span></div>
+        <h2 class="s-title reveal d1">节令里的画面</h2>
+        <p class="s-lead reveal d2" style="margin-bottom:.4rem">正月里村口的土场上打太平鼓，鼓手斜挎红鼓起跳，尘土扬起来，看的人围在墙根笑。这些不是演给谁看的。</p>
+      </div>
+      <div class="gal" id="gal2">
+        <div class="card">
+          <img src="./assets/shehuo.jpg" alt="村口土场上的社火太平鼓" data-pop="p1">
+          <span class="idx">01 / 03</span>
+          <div class="cap"><b>社火 · 太平鼓</b><span>鼓是村里的，人也是村里的；能上场的多是四五十岁。</span></div>
+        </div>
+        <div class="card">
+          <img src="./assets/farming.jpg" alt="黄河滩地里的农耕劳作" data-pop="p2">
+          <span class="idx">02 / 03</span>
+          <div class="cap"><b>河滩农耕</b><span>地就那一溜，水大了淹、水小了种，一垄一垄地铺膜看水。</span></div>
+        </div>
+        <div class="card">
+          <img src="./assets/shop.jpg" alt="村口小卖部门口的日常">
+          <span class="idx">03 / 03</span>
+          <div class="cap"><b>村口</b><span>小卖部是村里的消息站，谁家回来了、谁家要走，都在这儿说。</span></div>
+        </div>
+      </div>
+      <div class="gal-foot">
+        <span>点击图片 · 看村民口述摘录</span>
+        <div class="gal-progress" id="gp2"><i class="on"></i><i></i><i></i></div>
+      </div>
+    </section>
+
+    <!-- ============ 08 记忆四 媒介 ============ -->
+    <section class="screen even" data-screen="8">
+      <div class="wrap">
+        <div class="kicker reveal"><span class="num">08</span><span class="bar"></span><span>记忆四 · 媒介</span></div>
+        <h2 class="s-title reveal d1">在别人的镜头里，<br>这里只剩「即将消失」</h2>
+        <p class="s-lead reveal d2">检索抖音与小红书上这一带的公开内容，大量画面是航拍大转弯加滤镜，标题是同一句「再不看就没了」：奇观在前，人退到画面边缘。</p>
+        <div class="mock-row reveal d3">
+          <div class="mock">
+            <div class="m-top"><span class="m-dot"></span><span>平台内容示意</span></div>
+            <div class="m-img"><img src="./assets/tourist.jpg" alt="平台内容示意：观景台上的拍摄者"></div>
+            <p class="m-title">「黄河石林最后一瞥，明年就看不到了」</p>
+            <span class="m-sub">12.6w 赞 · 已模糊处理</span>
+            <span class="m-tag">节选</span>
+          </div>
+          <div class="mock">
+            <div class="m-top"><span class="m-dot"></span><span>平台内容示意</span></div>
+            <div class="m-img"><img src="./assets/hero.jpg" alt="平台内容示意：航拍机位" style="object-position:center 45%"></div>
+            <p class="m-title">「航拍中国·被遗忘的村落（附机位）」</p>
+            <span class="m-sub">8.3w 收藏 · 已模糊处理</span>
+            <span class="m-tag">节选</span>
+          </div>
+        </div>
+        <div class="contrast reveal d4">
+          <div class="c-img"><img src="./assets/wait.jpg" alt="河滩边等渡的村民"></div>
+          <div class="c-txt">
+            <h4>同一片河滩，我们的镜头</h4>
+            <p>等渡的人、摩托上的塑料桶、筏子靠岸时的那一下。这些不在「即将消失」的叙事里，却是这里每天都在发生的事。</p>
+          </div>
+        </div>
+        <button class="link-more reveal d5" data-sheet="media">展开媒介记忆解读 <span>→</span></button>
+      </div>
+    </section>
+
+    <!-- ============ 09 作品总览 ============ -->
+    <section class="screen odd" data-screen="9">
+      <div class="wrap">
+        <div class="kicker reveal"><span class="num">09</span><span class="bar"></span><span>作品总览</span></div>
+        <h2 class="s-title reveal d1" style="margin-bottom:.6rem">一套作品，四个入口</h2>
+        <div class="posters reveal d2">
+          <button data-poster="系列海报《山河留痕》">
+            <img src="./assets/poster1.jpg" alt="系列海报 山河留痕">
+            
+          </button>
+          <button data-poster="系列海报《古艺渡水》">
+            <img src="./assets/poster2.jpg" alt="系列海报 古艺渡水">
+            
+          </button>
+          <button data-poster="系列海报《乡土承韵》">
+            <img src="./assets/poster3.jpg" alt="系列海报 乡土承韵">
+            
+          </button>
+        </div>
+        <div class="work-list reveal d3">
+          <button class="work" data-sheet="video">
+            <span class="wthumb"><img src="./assets/video.jpg" alt="纪实短视频静帧"></span>
+            <span class="wtxt"><b>纪实短视频《水岸记忆》</b><span>约 3 分钟 · 当地人口述 + 空镜覆盖</span></span>
+            <span class="arrow">›</span>
+          </button>
+          <div class="work">
+            <span class="wthumb ph">H5</span>
+            <span class="wtxt"><b>交互 H5 · 当前页面</b><span>11 屏 · 四层文化记忆 · 留言与问卷</span></span>
+            <span class="arrow">·</span>
+          </div>
+          <button class="work" data-sheet="live">
+            <span class="wthumb ph">LIVE</span>
+            <span class="wtxt"><b>实景直播 · 河滩慢直播</b><span>单场 45 分钟 · 固定机位 · 不打扰</span></span>
+            <span class="arrow">›</span>
+          </button>
+        </div>
+        <p class="small reveal d4" style="margin-top:.9rem">四件作品共用同一套田野素材与同一套叙事立场：不渲染消逝，先记录日常。</p>
+      </div>
+    </section>
+
+    <!-- ============ 10 互动 ============ -->
+    <section class="screen even" data-screen="10">
+      <div class="wrap" style="justify-content:flex-start;padding-top:2.6rem;">
+        <div class="kicker reveal"><span class="num">10</span><span class="bar"></span><span>参与</span></div>
+        <h2 class="s-title reveal d1" style="font-size:1.62rem;margin-bottom:.6rem">留下一句<br>你的水岸记忆</h2>
+        <p class="s-lead reveal d2" style="margin-bottom:.8rem">影像会被保存，你的一句话也会。问卷与实际回收的数据，将用于本次毕业设计的传播效果分析。</p>
+        <div class="field reveal d3" style="margin:.2rem 0 .6rem">
+          <label>你的记忆留言</label>
+          <textarea id="msg" maxlength="80" placeholder="写下你对这片河湾的印象，或想对村里人说的一句话（80 字内）"></textarea>
+        </div>
+        <input id="nick" maxlength="12" placeholder="署名（可留空，默认「匿名访客」）" class="nick-input reveal d3">
+        <button class="btn-primary reveal d4" id="sendMsg">提交留言</button>
+        <div class="note-list" id="noteList"></div>
+        <div class="rule" style="margin:.9rem 0"></div>
+        <button class="btn-ghost reveal d5" data-sheet="quiz">填写调研问卷 · 6 题约 1 分钟 <span>→</span></button>
+        <p class="small" style="margin-top:.7rem">留言请写在问卷最后一题（统一回收）；这里的输入只留在本机，用于现场体验。数据仅用于本次毕业设计研究，不留存个人身份信息。</p>
+      </div>
+    </section>
+
+    <!-- ============ 11 结语 ============ -->
+    <section class="screen" data-screen="11">
+      <img class="end-img" src="./assets/dusk.jpg" alt="龙湾村黄昏水岸">
+      <div class="end-scrim"></div>
+      <div class="end-body">
+        <div class="kicker reveal" style="color:rgba(241,233,218,.5)"><span class="num" style="color:#C08C58">11</span><span class="bar"></span><span>结语</span></div>
+        <h2 class="end-title reveal d1">存档，是为了<br>让它先被看见</h2>
+        <p class="end-p reveal d2">这份 H5 不是一份「告别」，而是一份正在进行的记录：工程仍在论证，日子仍在继续。我们把影像、声音和村民的话留在这里，作为一份可检索的数字媒介存档，也为沿黄同类乡村的记录提供一个可复用的样本。</p>
+        <p class="end-meta reveal d3">田野地点：甘肃省白银市景泰县中泉镇龙湾村<br>影像与声音：田野采集 · 新媒体创作：秦晋</p>
+      </div>
+      <div class="end-foot">
+        <button class="share reveal d4" data-sheet="share">分享这份水岸记忆</button>
+        <p class="disc">本页为毕业设计结构样稿：影像与音频为示意素材，正式版将替换为田野实拍与访谈原声。</p>
+      </div>
+    </section>
+
+  </div><!-- /book -->
+
+  <!-- ============ 悬浮控件 ============ -->
+  <div class="ui">
+    <button class="bgm-btn" id="bgmBtn" aria-label="背景音乐开关">
+      <span class="disc">♪</span><span id="bgmTxt">音乐 关</span>
+    </button>
+    <div class="dots" id="dots"></div>
+  </div>
+
+  <!-- ============ 弹层 ============ -->
+  <div class="sheet-mask" id="mask"></div>
+  <div class="sheet" id="sheet">
+    <div class="sheet-head">
+      <p class="sh-k" id="shK">资料</p>
+      <h3 id="shT">标题</h3>
+      <button class="sheet-close" id="shClose">✕</button>
+    </div>
+    <div class="sheet-body" id="shB"></div>
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <img id="lbImg" src="./assets/dusk.jpg" alt="放大查看">
+    <div class="lb-cap" id="lbCap"></div>
+    <button class="lb-x" id="lbX">✕</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <audio id="bgm" src="./assets/bgm.mp3" loop preload="none"></audio>
+  <audio id="voice" src="./assets/voice2.mp3" preload="none"></audio>
+</div>
+
+<script>
+(function(){
+  /* ========== 配置（正式投放时可改） ========== */
+  var CONFIG = {
+    // 填入问卷星/腾讯问卷等真实问卷链接后，第 10 屏问卷提交将跳转该链接（留空则用本地记录模式）
+    /* ↓ 把腾讯文档收集表链接粘到下面两个引号之间（只改这一行）；留空则用页内问卷，只存本机 */
+    QUESTIONNAIRE_URL: "https://docs.qq.com/form/page/DSm1FYm5kaWxYakRW",
+    // 分享链接，留空则自动取当前地址
+    SHARE_URL: ""
+  };
+
+  var app = document.getElementById('app');
+  var book = document.getElementById('book');
+  var screens = Array.prototype.slice.call(document.querySelectorAll('.screen'));
+
+  /* ========== 1. 尺寸：以画布宽度为基准设置 rem ========== */
+  function scale(){
+    var w = app.clientWidth;
+    document.documentElement.style.fontSize = (w / 100 * 4.05) + 'px';
+  }
+  scale();
+  window.addEventListener('resize', function(){ scale(); });
+
+  /* ========== 2. 页码点 & 当前屏 ========== */
+  var dotsBox = document.getElementById('dots');
+  screens.forEach(function(s, i){
+    var d = document.createElement('i');
+    d.dataset.go = i;
+    dotsBox.appendChild(d);
+  });
+  var dots = Array.prototype.slice.call(dotsBox.children);
+
+  var activeIndex = -1;
+  function setActive(i){
+    if (i === activeIndex) return;
+    activeIndex = i;
+    dots.forEach(function(d, k){ d.classList.toggle('on', k === i); });
+    var lightScreens = [0,2,6,10];
+    dotsBox.classList.toggle('light', lightScreens.indexOf(i) > -1);
+    // 入场动效：当前屏与相邻屏都放出来，避免快速滑动后留白
+    for (var k = Math.max(0,i-1); k <= Math.min(screens.length-1, i+1); k++) {
+      screens[k].querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+    }
+    // 音频互斥
+    if (i !== 5) { pauseVoice(); }
+  }
+
+  function currentIndex(){
+    var c = book.clientHeight || 1;
+    return Math.max(0, Math.min(screens.length - 1, Math.round(book.scrollTop / c)));
+  }
+  var rafPending = false;
+  book.addEventListener('scroll', function(){
+    if (rafPending) return;
+    rafPending = true;
+    requestAnimationFrame(function(){
+      rafPending = false;
+      var i = currentIndex();
+      if (i !== activeIndex) setActive(i);
+    });
+  }, { passive:true });
+
+  dotsBox.addEventListener('click', function(e){
+    var t = e.target.closest('[data-go]');
+    if (!t) return;
+    screens[+t.dataset.go].scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+
+  /* ========== 3. 图片灯箱 ========== */
+  var lightbox = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbCap = document.getElementById('lbCap');
+
+  function openLB(src, cap){
+    lbImg.src = src;
+    lbCap.textContent = cap || '';
+    lightbox.classList.add('open');
+  }
+  function closeLB(){ lightbox.classList.remove('open'); }
+
+  document.addEventListener('click', function(e){
+    var img = e.target.closest('.gal img, .talk-photo img, .posters img, .c-img img');
+    if (img) {
+      var card = img.closest('.card');
+      var cap = '';
+      if (card) {
+        var b = card.querySelector('.cap b'), s = card.querySelector('.cap span');
+        cap = [b && b.textContent, s && s.textContent].filter(Boolean).join(' · ');
+      }
+      if (img.dataset.pop) { openSheet(img.dataset.pop); return; }
+      if (img.closest('.posters')) { openLB(img.src, img.closest('button').dataset.poster); return; }
+      openLB(img.src, cap);
+    }
+  });
+  document.getElementById('lbX').addEventListener('click', closeLB);
+  lightbox.addEventListener('click', function(e){ if (e.target === lightbox) closeLB(); });
+
+  /* ========== 4. 横向图集进度 ========== */
+  function bindGal(galId, gpId){
+    var gal = document.getElementById(galId);
+    var gp = document.getElementById(gpId);
+    if (!gal || !gp) return;
+    var bars = Array.prototype.slice.call(gp.children);
+    gal.addEventListener('scroll', function(){
+      var w = gal.clientWidth;
+      var card = gal.querySelector('.card');
+      if (!card) return;
+      var step = card.offsetWidth + 12;
+      var i = Math.round(gal.scrollLeft / step);
+      i = Math.max(0, Math.min(bars.length - 1, i));
+      bars.forEach(function(b, k){ b.classList.toggle('on', k === i); });
+    }, { passive:true });
+  }
+  bindGal('gal1','gp1');
+  bindGal('gal2','gp2');
+
+  /* ========== 5. 弹层数据 ========== */
+  var SHEETS = {
+    bg: {
+      k:'背景资料', t:'黑山峡与龙湾村',
+      html: '<div class="tl">'+
+        '<div><b>1950 年代起</b><span>黑山峡河段被反复论证为黄河上游可建控制性骨干枢纽的河段之一；规划方案中，正常蓄水位按 1380 米计，相应库容约 114.5 亿立方米。</span></div>'+
+        '<div><b>2022 年 3 月</b><span>工程进入可行性研究阶段，环境影响评价等专题同步启动；其中专门设置「对黄河石林影响」专题报告。</span></div>'+
+        '<div><b>2023 年 4 月</b><span>甘肃省人民政府发布通告（甘政发〔2023〕26 号）：工程占地与淹没区涉及 3 个县区、12 个乡镇、46 个行政村，龙湾村在名单之中，通告同时停止范围内新增建设与人口迁入。</span></div>'+
+        '<div><b>2024 年</b><span>国家地质公园、自然保护区、水产种质资源保护区等专题报告完成，环评总报告修改完善；宁夏境内移民安置大纲与规划报告初稿完成。</span></div>'+
+        '<div><b>2025 — 2026 年</b><span>可行性研究报告与移民安置、用地预审等前期要件继续推进，省区间协调推进前期工作，工程尚未开工。</span></div>'+
+        '</div>'+
+        '<p>对村里人来说，这一串年份不是新闻，是「等」的长度：地还能不能种、房子要不要修、孩子要不要回来——每一个日常决定，都悬在一份还没落地的批复上。</p>'+
+        '<p class="src">资料来源：甘肃省人民政府通告（甘政发〔2023〕26 号，经甘肃省水利厅公开）；宁夏回族自治区生态环境厅 2024 年提案协办函；武汉大学夏军强课题组 2025 年黑山峡河段查勘记录。</p>'
+    },
+    m1: {
+      k:'工序 01 / 04', t:'修整羊皮囊',
+      img:'./assets/skin.jpg',
+      html:'<p>皮从羊身上剥下来，去毛、盐渍、灌油封口，再晾到半干不透。囊口用麻绳扎死，浑身上下不能有一处漏气。</p>'+
+           '<p>一只能用的囊要经几个冬天的晾晒和反复上油，摸着像一块旧皮子，敲上去有闷响。筏工说，好囊是「养」出来的，不是做出来的。</p>'+
+           '<p>这一步最费工夫，也最不起眼：游客在河上看到的十几只鼓囊，背后是几十只被淘汰、被补过的皮。</p>'
+    },
+    m2: {
+      k:'工序 02 / 04', t:'绑扎木架',
+      img:'./assets/bind.jpg',
+      html:'<p>杨木竿横竖搭成「日」字架，轻、韧、浮力够。皮囊两两一组绑在架下，绳结全部用手打死扣，不用任何金属件。</p>'+
+           '<p>绑的松紧是要靠手感的：太紧，浪一打就崩；太松，筏子在水里会拧。老筏工绑完会用脚踩一遍架子，听声音判断。</p>'+
+           '<p>整副筏子一个人就能扛上肩，这也是羊皮筏子能在黄河上游用几百年的原因。</p>'
+    },
+    m3: {
+      k:'工序 03 / 04', t:'囊口充气',
+      img:'./assets/inflate.jpg',
+      html:'<p>下水前用嘴把每只囊吹鼓，扎紧囊口。十几只气囊把整副筏子托出水面，人是坐在浪的上头，不是坐在水里。</p>'+
+           '<p>过去也有用羊皮风箱打气的，如今多数还是嘴吹——快，且能凭手感知道漏不漏。</p>'+
+           '<p>吹囊是个体力活，一口气接一口气，十几只囊吹完，人先出一身汗。</p>'
+    },
+    m4: {
+      k:'工序 04 / 04', t:'推筏下水',
+      img:'./assets/launch.jpg',
+      html:'<p>筏工踩着浅水把筏子推离滩头，桨在水里一点，筏子就顺流走。上筏的人要蹲低、坐稳，重心压在架子中间。</p>'+
+           '<p>一趟下水不过十几分钟，收筏却要逆着水把筏子背回上游——这是筏子客一天里最累的那段路。</p>'+
+           '<p>如今这一趟，多数是载游客看石林；只有少数时候，筏子还是渡人的工具。</p>'
+    },
+    p1: {
+      k:'村民口述 · 摘录', t:'社火与太平鼓',
+      html:'<p>「社火是正月十五前后，村里凑钱凑人。鼓是祖上传下来的，一套鼓十几面，红漆掉了一半，还在用。」</p>'+
+           '<p>「年轻人回来的少，能上场的多是四五十岁的。打一场下来，胳膊疼三天，但过年不打，村里就安静得不像过年。」</p>'+
+           '<p class="src">口述整理自田野访谈，征得本人同意，匿名处理。</p>'
+    },
+    p2: {
+      k:'村民口述 · 摘录', t:'河滩上的那溜地',
+      html:'<p>「地就那一溜，水大了淹，水小了种。今年种玉米，边上栽几棵枣树苗，活了就留着。」</p>'+
+           '<p>「渠是从河里引上来的，浇一趟要看着水头走，人得跟着。费工，但比等雨靠得住。」</p>'+
+           '<p class="src">口述整理自田野访谈，征得本人同意，匿名处理。</p>'
+    },
+    media: {
+      k:'媒介记忆 · 解读', t:'谁在替一个村子写记忆',
+      html:'<p>媒介记忆理论提醒我们：一个地方被记住的样子，往往不是它本来的样子，而是被反复传播、被选择、被剪辑之后的样子。短视频平台上的龙湾村，正在被写成一种单一的叙事——「即将消失的秘境」。</p>'+
+           '<p><b style="font-family:var(--serif)">奇观化。</b>九成画面是航拍大转弯加滤镜，配上紧张的音乐。地质景观被压缩成一个机位、一个打卡点。</p>'+
+           '<p><b style="font-family:var(--serif)">悲情化。</b>「即将消失」成了流量密码：标题越急，转发越多。村里人的脸很少出现，即使出现，也多是背影和沉默。</p>'+
+           '<p><b style="font-family:var(--serif)">视角局限。</b>外来创作者停留两三天，拍完就走。村子的四季、水价、孩子上学、老人看病、筏子修一次要几天，都不在画面里。</p>'+
+           '<p><b style="font-family:var(--serif)">流量与存档的矛盾。</b>越是「最后一眼」越有人看，越是日常越没人看。可真正值得存档的，恰恰是那些没有戏剧性的部分。</p>'+
+           '<p>本作品的立场很简单：不去否定这些内容的存在，但把镜头往人身上挪一点，把时间拉长一点，让记忆里有一份来自村里人自己的版本。</p>'+
+           '<p class="src">说明：本页平台内容卡片为公开内容现象的概括示意，非原文截图，已做模糊与去标识处理。</p>'
+    },
+    video: {
+      k:'纪实短视频', t:'《水岸记忆》· 约 3 分钟',
+      img:'./assets/video.jpg',
+      html:'<p>一条河，几种口音。片子以访谈为主体：撑了几十年筏子的老筏工、在景区和村里干活的年轻人、还有守着院子和滩地的村民，各自讲一段自己与这条河的关系——摆渡、种地、打工、待客，没有标准答案。</p>'+
+           '<p>画面用河面、石林、滩地、渡口与院落的空镜穿插，不配旁白，不替他们解释，把人声留在前面，把看的时间留给水。</p>'+
+           '<p>音乐只进两段，其余留白给水声与风声；村子里的四季、水价、孩子上学、老人看病，这些没有戏剧性的部分，是这部片子真正想留档的东西。</p>'+
+           '<p class="src">短片正在拍摄与剪辑中；本页为静帧示意，完整片源将在答辩现场播放。</p>'
+    },
+    live: {
+      k:'实景直播', t:'河滩慢直播 · 单场 45 分钟',
+      html:'<p>固定机位架在河滩上，不追人、不喊话、不带货。一场 45 分钟，只有水流、风、偶尔靠岸的筏子和路过的人。</p>'+
+           '<p>直播的意义不在观看人数，而在于把「此刻的河滩」以无法剪辑的方式留档：天气、光线、水位，都是实时发生的。</p>'+
+           '<p class="src">直播账号与场次信息见毕业设计作品册；本页为作品说明。</p>'
+    },
+    quiz: {
+      k:'调研问卷', t:'6 题 · 约 1 分钟',
+      html:'<p>六道选择题，帮我们看清这份作品到底被怎样看见。数据只用于本次毕业设计的传播效果分析。</p>'+
+           '<div id="qbox" style="margin-top:.8rem"></div>'+
+           '<button class="btn-primary" id="sendQuiz" style="margin-top:1rem">提交问卷</button>'+
+           '<p class="src">不留存任何个人身份信息；正式投放版本可接入问卷平台统一回收。</p>'
+    },
+    share: {
+      k:'分享', t:'把这份记忆传出去',
+      html:'<p>微信内点击右上角「···」，选择「发送给朋友」或「分享到朋友圈」。</p>'+
+           '<p>也可以复制下面的链接，发给关心这片河湾的人。</p>'+
+           '<div class="modes"><button id="copyBtn">复制链接</button><button class="solid" id="closeShare">知道了</button></div>'+
+           '<p class="src">分享标题：黄河石林的水岸记忆｜记录悬置中的龙湾村</p>'
+    }
+  };
+
+  var mask = document.getElementById('mask');
+  var sheet = document.getElementById('sheet');
+  var shK = document.getElementById('shK');
+  var shT = document.getElementById('shT');
+  var shB = document.getElementById('shB');
+
+  function openSheet(key){
+    var d = SHEETS[key];
+    if (!d) return;
+    shK.textContent = d.k || '';
+    shT.textContent = d.t || '';
+    shB.innerHTML = (d.img ? '<img src="' + d.img + '" alt="">' : '') + d.html;
+    mask.classList.add('open');
+    sheet.classList.add('open');
+    shB.scrollTop = 0;
+    var cb = document.getElementById('copyBtn');
+    var qb = document.getElementById('qbox');
+    if (qb) { answers = {}; renderQuiz(qb); }
+    if (cb) cb.addEventListener('click', copyLink);
+    var cs = document.getElementById('closeShare');
+    if (cs) cs.addEventListener('click', closeSheet);
+  }
+  function closeSheet(){
+    mask.classList.remove('open');
+    sheet.classList.remove('open');
+  }
+  mask.addEventListener('click', closeSheet);
+  document.getElementById('shClose').addEventListener('click', closeSheet);
+
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-sheet]');
+    if (b) openSheet(b.dataset.sheet);
+  });
+
+  /* ========== 6. 背景音乐 ========== */
+  var bgm = document.getElementById('bgm');
+  var bgmBtn = document.getElementById('bgmBtn');
+  var bgmTxt = document.getElementById('bgmTxt');
+  var bgmOn = false;
+
+  bgmBtn.addEventListener('click', function(){
+    if (bgmOn) {
+      bgm.pause(); bgmOn = false;
+      bgmBtn.classList.remove('on'); bgmTxt.textContent = '音乐 关';
+    } else {
+      bgm.volume = 0.5;
+      var p = bgm.play();
+      if (p && p.catch) p.catch(function(){ toast('音频加载中，请稍后再试'); });
+      bgmOn = true;
+      bgmBtn.classList.add('on'); bgmTxt.textContent = '音乐 开';
+    }
+  });
+
+  /* ========== 7. 访谈录音 ========== */
+  var voice = document.getElementById('voice');
+  var vPlay = document.getElementById('vPlay');
+  var vTime = document.getElementById('vTime');
+  var vFill = document.getElementById('vFill');
+  var vKnob = document.getElementById('vKnob');
+  var vTrack = document.getElementById('vTrack');
+
+  function fmt(t){
+    if (!isFinite(t)) t = 0;
+    var m = Math.floor(t/60), s = Math.floor(t%60);
+    return (m<10?'0':'') + m + ':' + (s<10?'0':'') + s;
+  }
+  function paintVoice(){
+    var d = voice.duration || 23;
+    var r = voice.currentTime / d;
+    vFill.style.width = (r*100) + '%';
+    vKnob.style.left = (r*100) + '%';
+    vTime.textContent = fmt(voice.currentTime) + ' / ' + fmt(d);
+  }
+  function pauseVoice(){
+    if (!voice.paused) { voice.pause(); vPlay.textContent = '▶'; }
+  }
+  vPlay.addEventListener('click', function(){
+    if (voice.paused) {
+      voice.play().then(function(){
+        vPlay.textContent = 'II';
+        if (bgmOn) { /* 音乐不自动停，交给用户 */ }
+      }).catch(function(){ toast('请稍后再试一次'); });
+    } else {
+      voice.pause(); vPlay.textContent = '▶';
+    }
+  });
+  voice.addEventListener('timeupdate', paintVoice);
+  voice.addEventListener('loadedmetadata', paintVoice);
+  voice.addEventListener('ended', function(){ vPlay.textContent = '▶'; paintVoice(); });
+  vTrack.addEventListener('click', function(e){
+    var d = voice.duration || 23;
+    var rect = vTrack.getBoundingClientRect();
+    var r = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    voice.currentTime = r * d;
+    paintVoice();
+  });
+  var tgBtn = document.getElementById('tgBtn');
+  var tgIcon = document.getElementById('tgIcon');
+  var tr = document.getElementById('transcript');
+  tgBtn.addEventListener('click', function(){
+    tr.classList.toggle('open');
+    tgIcon.textContent = tr.classList.contains('open') ? '－' : '＋';
+  });
+
+  /* ========== 8. 留言 ========== */
+  var NOTE_KEY = 'lw_h5_notes_v1';
+  var noteList = document.getElementById('noteList');
+
+  function readNotes(){
+    try { return JSON.parse(localStorage.getItem(NOTE_KEY) || '[]'); } catch(e){ return []; }
+  }
+  function renderNotes(){
+    var arr = readNotes();
+    if (!arr.length) {
+      noteList.innerHTML = '<p class="small" style="margin-top:.7rem">还没有留言 —— 第一条留给你。（要被回收，请走问卷最后一题）</p>';
+      return;
+    }
+    noteList.innerHTML = arr.slice(-3).reverse().map(function(n){
+      return '<div class="note-item"><b>' + esc(n.nick) + '</b>' + esc(n.msg) + '</div>';
+    }).join('') + '<p class="small" style="margin-top:.5rem">已记录 ' + arr.length + ' 条留言（本机保存）</p>';
+  }
+  function esc(s){
+    return String(s||'').replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  renderNotes();
+
+  document.getElementById('sendMsg').addEventListener('click', function(){
+    var msg = document.getElementById('msg');
+    var nick = document.getElementById('nick');
+    var v = msg.value.trim();
+    if (v.length < 2) { toast('写下两个字以上吧'); msg.focus(); return; }
+    var arr = readNotes();
+    arr.push({ nick: nick.value.trim() || '匿名访客', msg: v, t: Date.now() });
+    try { localStorage.setItem(NOTE_KEY, JSON.stringify(arr)); } catch(e){}
+    msg.value = '';
+    renderNotes();
+    toast('已记录在本设备 · 记得在问卷最后一题也留一份');
+  });
+
+  /* ========== 9. 问卷（弹层内呈现） ========== */
+  var QUIZ = [
+    { q:'浏览之前，你对龙湾村／羊皮筏子的印象主要来自哪里？', o:['短视频平台','新闻报道或纪录片','亲友讲述','几乎没有印象'] },
+    { q:'你认为乡土文化的影像记录更需要什么？', o:['悲情叙事，引起关注','日常真实记录','两者都需要','说不清'] },
+    { q:'本 H5 中你最感兴趣的是哪一部分？', o:['地质景观','羊皮筏非遗','村落民俗','媒介反思'] },
+    { q:'看完之后，你对「这里即将消失」这类说法？', o:['更相信了','更怀疑了','没有变化'] },
+    { q:'你愿意为这样的乡村影像存档做点什么？', o:['转发分享','参与留言或问卷','实地去看看','暂时不会'] },
+    { q:'你的年龄段？', o:['18 岁以下','18 — 25 岁','26 — 35 岁','36 岁以上'] }
+  ];
+  var answers = {};
+  var QUIZ_KEY = 'lw_h5_quiz_v1';
+
+  function renderQuiz(box){
+    var html = '';
+    QUIZ.forEach(function(item, i){
+      html += '<div class="q"><p class="qt"><i>Q' + (i+1) + '</i>' + item.q + '</p><div class="opts">';
+      item.o.forEach(function(o){
+        html += '<button class="opt" data-q="' + i + '" data-a="' + esc(o) + '">' + o + '</button>';
+      });
+      html += '</div></div>';
+    });
+    box.innerHTML = html;
+  }
+
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('.opt');
+    if (b && b.dataset.q !== undefined) {
+      var qi = b.dataset.q;
+      answers[qi] = b.dataset.a;
+      Array.prototype.forEach.call(document.querySelectorAll('.opt[data-q="' + qi + '"]'), function(x){
+        x.classList.toggle('on', x === b);
+      });
+      return;
+    }
+    if (e.target.closest('#sendQuiz')) submitQuiz();
+  });
+
+  function submitQuiz(){
+    var missing = -1;
+    for (var i = 0; i < QUIZ.length; i++) { if (!answers[i]) { missing = i; break; } }
+    if (missing > -1) { toast('还有第 ' + (missing+1) + ' 题没选'); return; }
+
+    if (CONFIG.QUESTIONNAIRE_URL) { window.location.href = CONFIG.QUESTIONNAIRE_URL; return; }
+
+    try {
+      var old = JSON.parse(localStorage.getItem(QUIZ_KEY) || '[]');
+      old.push({ a: answers, t: Date.now() });
+      localStorage.setItem(QUIZ_KEY, JSON.stringify(old));
+    } catch(e){}
+
+    shK.textContent = '调研问卷';
+    shT.textContent = '已收到，谢谢你';
+    shB.innerHTML = '<p>你的选择已记录。这份问卷要回答的其实只有一个问题——</p>'+
+      '<p class="quote-line" style="margin:.6rem 0 1rem">当乡村被拍成「即将消失」，我们到底记住了什么？</p>'+
+      '<p>如果愿意，也可以回到上一屏，写一句你的水岸记忆。</p>'+
+      '<p class="src">当前为演示版：问卷结果只存在本设备。正式投放时在 index.html 顶部把 QUESTIONNAIRE_URL 换成腾讯文档收集表链接，表单提交即进入统一回收。</p>';
+    mask.classList.add('open');
+    sheet.classList.add('open');
+  }
+
+  /* ========== 10. 分享 / 复制链接 ========== */
+  function shareUrl(){ return CONFIG.SHARE_URL || location.href.split('#')[0]; }
+  function copyLink(){
+    var url = shareUrl();
+    var done = function(){ toast('链接已复制'); closeSheet(); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, fallback);
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = url; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e){ toast('请长按页面复制地址'); }
+      document.body.removeChild(ta);
+    }
+  }
+
+  /* ========== 11. Toast ========== */
+  var toastEl = document.getElementById('toast');
+  var toastTimer;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('on'); }, 1800);
+  }
+
+  /* ========== 12. 初始化首屏 ========== */
+  setTimeout(function(){ setActive(0); }, 120);
+  // 保险：无论脚本环境如何，4 秒后放行全部内容，避免出现空白页
+  setTimeout(function(){
+    screens.forEach(function(s){ s.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); }); });
+  }, 4000);
+  if (location.hash === '#all') {
+    screens.forEach(function(s){ s.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); }); });
+  }
+  // 首屏轻微向上提示（首次 3 秒后淡出由 CSS 动画承担）
+})();
+</script>
+</body>
+</html>
